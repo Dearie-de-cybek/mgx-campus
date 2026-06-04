@@ -34,18 +34,18 @@ export default function SectionStatement() {
     camera.position.set(0, 3, 14)
     camera.lookAt(0, 1, 0)
 
-    /* ── Lighting — dramatic, bottom amber + cool top ── */
-    scene.add(new THREE.AmbientLight(0xffffff, 0.3))
+    /* ── Lighting — bright ambient + steel blue accents ── */
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8))
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 4.5)
     keyLight.position.set(-6, 10, 6)
     scene.add(keyLight)
 
-    const amberBelow = new THREE.PointLight(0xF5A623, 8, 20, 2)
-    amberBelow.position.set(0, -1, 3)
-    scene.add(amberBelow)
+    const blueBelow = new THREE.PointLight(0x7FA3BF, 6, 20, 2)
+    blueBelow.position.set(0, -1, 3)
+    scene.add(blueBelow)
 
-    const coolRim = new THREE.DirectionalLight(0x88ccff, 1.5)
+    const coolRim = new THREE.DirectionalLight(0xC2D3DE, 2.0)
     coolRim.position.set(0, 4, -10)
     scene.add(coolRim)
 
@@ -57,34 +57,64 @@ export default function SectionStatement() {
     const loader = new GLTFLoader()
     loader.setDRACOLoader(draco)
 
-    loader.load('/models/building.glb', (gltf) => {
-      building = gltf.scene
+    loader.load(
+      '/models/building.glb',
+      (gltf) => {
+        building = gltf.scene
+        console.log('Building model loaded successfully in SectionStatement:', building)
 
-      const box    = new THREE.Box3().setFromObject(building)
-      const center = box.getCenter(new THREE.Vector3())
-      const size   = box.getSize(new THREE.Vector3())
-      const scale  = 6 / Math.max(size.x, size.y, size.z)
+        // Adjust materials to make them visible and detailed under the new light theme
+        building.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const mesh = child as THREE.Mesh
+            mesh.castShadow = true
+            mesh.receiveShadow = true
+            if (mesh.material) {
+              const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+              mats.forEach((m) => {
+                if (m instanceof THREE.MeshStandardMaterial) {
+                  // If the color is too dark, make it lighter so it stands out against light background
+                  if (m.color.r < 0.1 && m.color.g < 0.1 && m.color.b < 0.1) {
+                    m.color.setHex(0x7FA3BF)
+                  }
+                  m.roughness = 0.3
+                  m.metalness = 0.7
+                }
+              })
+            }
+          }
+        })
 
-      building.scale.setScalar(scale)
-      building.position.sub(center.multiplyScalar(scale))
+        const box    = new THREE.Box3().setFromObject(building)
+        const center = box.getCenter(new THREE.Vector3())
+        const size   = box.getSize(new THREE.Vector3())
+        const scale  = 6 / Math.max(size.x, size.y, size.z)
 
-      // Start below screen — rises on scroll
-      building.position.y -= 12
+        building.scale.setScalar(scale)
+        building.position.sub(center.multiplyScalar(scale))
 
-      scene.add(building)
+        // Start below screen — rises on scroll
+        building.position.y -= 6
 
-      /* Building rise on scroll */
-      gsap.to(building.position, {
-        y: building.position.y + 12,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 85%',
-          end: 'top 20%',
-          scrub: 1.5,
-        },
-      })
-    }, undefined, () => {})
+        scene.add(building)
+
+        /* Building rise on scroll */
+        gsap.to(building.position, {
+          y: building.position.y + 6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            end: 'top 20%',
+            scrub: 1.5,
+          },
+        })
+      },
+      undefined,
+      (err) => {
+        console.error('Error loading building model in SectionStatement:', err)
+      }
+    )
 
     /* ── Headline reveal ── */
     gsap.fromTo(headlineRef.current,
@@ -135,7 +165,7 @@ export default function SectionStatement() {
     <section
       ref={sectionRef}
       className="relative min-h-screen overflow-hidden flex items-center justify-center"
-      style={{ background: '#080808' }}
+      style={{ background: 'linear-gradient(180deg, #9BB5CB 0%, #F4F7FA 100%)' }}
     >
       {/* 3D canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none" />
@@ -143,24 +173,24 @@ export default function SectionStatement() {
       {/* Bottom gradient — blends building into section */}
       <div
         className="absolute inset-x-0 bottom-0 h-48 pointer-events-none z-10"
-        style={{ background: 'linear-gradient(to top, #080808, transparent)' }}
+        style={{ background: 'linear-gradient(to top, #F4F7FA, transparent)' }}
       />
 
       {/* Top gradient — blends from hero */}
       <div
         className="absolute inset-x-0 top-0 h-32 pointer-events-none z-10"
-        style={{ background: 'linear-gradient(to bottom, #080808 0%, transparent 100%)' }}
+        style={{ background: 'linear-gradient(to bottom, #9BB5CB 0%, transparent 100%)' }}
       />
 
       {/* Text content — sits above canvas */}
       <div className="relative z-20 text-center px-6 max-w-[860px] mx-auto">
-        <p className="text-accent text-[10px] font-semibold tracking-[0.28em] uppercase mb-6">
+        <p className="text-accent-dark text-[10px] font-semibold tracking-[0.28em] uppercase mb-6">
           Enugu · Nigeria · Africa
         </p>
 
         <div ref={headlineRef} style={{ opacity: 0 }}>
           <h2
-            className="text-white font-bold leading-[1.05] tracking-[-0.025em]"
+            className="text-mgx-black font-bold leading-[1.05] tracking-[-0.025em]"
             style={{ fontSize: 'clamp(36px, 6vw, 82px)' }}
           >
             The infrastructure<br />
@@ -170,7 +200,7 @@ export default function SectionStatement() {
 
         <p
           ref={subRef}
-          className="mt-7 text-white/50 text-base md:text-lg leading-relaxed max-w-[520px] mx-auto"
+          className="mt-7 text-text-muted text-base md:text-lg leading-relaxed max-w-[520px] mx-auto"
           style={{ opacity: 0 }}
         >
           Built to power the next century of African innovation —

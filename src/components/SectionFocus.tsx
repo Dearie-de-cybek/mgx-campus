@@ -142,20 +142,20 @@ export default function SectionFocus() {
         {/* Grid */}
         <div
           ref={gridRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200/50"
         >
           {FOCUS_AREAS.map((area) => (
             <div
               key={area.id}
               className="focus-card group relative bg-white p-8 md:p-10
-                hover:bg-gray-50 transition-colors duration-300 cursor-default overflow-hidden"
+                hover:bg-gray-50/80 transition-colors duration-300 cursor-default overflow-hidden"
               style={{ opacity: 0 }}
             >
               {/* Index + short code */}
               <div className="flex items-center justify-between mb-6">
                 <span
                   className="text-[10px] font-bold tracking-[0.2em] uppercase"
-                  style={{ color: '#D4D4D4' }}
+                  style={{ color: '#B0C2D0' }}
                 >
                   {String(FOCUS_AREAS.indexOf(area) + 1).padStart(2, '0')}
                 </span>
@@ -176,15 +176,14 @@ export default function SectionFocus() {
               </h3>
 
               {/* Description */}
-              <p className="text-gray-400 text-sm leading-relaxed">
+              <p className="text-text-muted text-sm leading-relaxed">
                 {area.desc}
               </p>
 
               {/* Hover accent line */}
               <div
                 className="absolute bottom-0 left-0 h-[2px] w-0 group-hover:w-full
-                  transition-all duration-500 ease-out"
-                style={{ background: '#F5A623' }}
+                  transition-all duration-500 ease-out bg-accent"
               />
             </div>
           ))}

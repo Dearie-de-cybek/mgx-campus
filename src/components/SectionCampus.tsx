@@ -44,17 +44,17 @@ export default function SectionCampus() {
     camera.lookAt(0, 1, 0)
 
     /* ── Lighting ── */
-    scene.add(new THREE.AmbientLight(0xffffff, 0.4))
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8))
 
-    const key = new THREE.DirectionalLight(0xffffff, 3.5)
+    const key = new THREE.DirectionalLight(0xffffff, 4.5)
     key.position.set(-5, 10, 6)
     scene.add(key)
 
-    const amber = new THREE.PointLight(0xF5A623, 6, 18, 2)
-    amber.position.set(0, -0.5, 3)
-    scene.add(amber)
+    const blueLight = new THREE.PointLight(0x7FA3BF, 6, 18, 2)
+    blueLight.position.set(0, -0.5, 3)
+    scene.add(blueLight)
 
-    const coolTop = new THREE.DirectionalLight(0xaaccff, 1.2)
+    const coolTop = new THREE.DirectionalLight(0xaaccff, 1.5)
     coolTop.position.set(3, 8, -6)
     scene.add(coolTop)
 
@@ -66,16 +66,45 @@ export default function SectionCampus() {
 
     const loadModel = (path: string, targetSize: number) =>
       new Promise<THREE.Group>((resolve) => {
-        loader.load(path, (gltf) => {
-          const g = gltf.scene
-          const box   = new THREE.Box3().setFromObject(g)
-          const center = box.getCenter(new THREE.Vector3())
-          const size   = box.getSize(new THREE.Vector3())
-          const s = targetSize / Math.max(size.x, size.y, size.z)
-          g.scale.setScalar(s)
-          g.position.sub(center.multiplyScalar(s))
-          resolve(g)
-        }, undefined, () => resolve(new THREE.Group()))
+        loader.load(
+          path,
+          (gltf) => {
+            const g = gltf.scene
+
+            // Traverse to adjust materials for premium slate-blue light theme
+            g.traverse((child) => {
+              if ((child as THREE.Mesh).isMesh) {
+                const mesh = child as THREE.Mesh
+                if (mesh.material) {
+                  const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material]
+                  mats.forEach((m) => {
+                    if (m instanceof THREE.MeshStandardMaterial) {
+                      if (path.includes('building.glb') && m.color.r < 0.1 && m.color.g < 0.1 && m.color.b < 0.1) {
+                        // Lighten building materials so they reflect lights nicely
+                        m.color.setHex(0x7FA3BF)
+                      }
+                      m.roughness = 0.3
+                      m.metalness = 0.7
+                    }
+                  })
+                }
+              }
+            })
+
+            const box   = new THREE.Box3().setFromObject(g)
+            const center = box.getCenter(new THREE.Vector3())
+            const size   = box.getSize(new THREE.Vector3())
+            const s = targetSize / Math.max(size.x, size.y, size.z)
+            g.scale.setScalar(s)
+            g.position.sub(center.multiplyScalar(s))
+            resolve(g)
+          },
+          undefined,
+          (err) => {
+            console.error(`Error loading model ${path}:`, err)
+            resolve(new THREE.Group())
+          }
+        )
       })
 
     /* ── Load assets ── */
@@ -89,6 +118,7 @@ export default function SectionCampus() {
       building = g
       building.position.set(0, 0, 0)
       scene.add(building)
+      console.log('Building model loaded successfully in SectionCampus')
     })
 
     // Accent objects — load after building
@@ -201,27 +231,27 @@ export default function SectionCampus() {
       {/* ── Split layout ── */}
       <div className="flex flex-col md:flex-row min-h-screen">
 
-        {/* Left — sticky 3D canvas */}
-        <div className="relative md:sticky md:top-0 md:h-screen md:w-1/2 h-[55vw] w-full bg-[#0A0A0A] overflow-hidden">
+        {/* Left — sticky 3D canvas with slate-blue background */}
+        <div className="relative md:sticky md:top-0 md:h-screen md:w-1/2 h-[55vw] w-full bg-gradient-to-b from-[#C2D3DE] to-[#9BB5CB] overflow-hidden">
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
           {/* Subtle vignette edges */}
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ boxShadow: 'inset 0 0 80px rgba(0,0,0,0.5)' }}
+            style={{ boxShadow: 'inset 0 0 80px rgba(30,43,60,0.15)' }}
           />
 
-          {/* Amber glow at base */}
+          {/* Cool blue glow at base */}
           <div
             className="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-            style={{ background: 'linear-gradient(to top, rgba(245,166,35,0.08), transparent)' }}
+            style={{ background: 'linear-gradient(to top, rgba(127,163,191,0.2), transparent)' }}
           />
         </div>
 
         {/* Right — scrollable content */}
         <div
           ref={contentRef}
-          className="md:w-1/2 flex items-center px-8 md:px-16 py-20 md:py-0"
+          className="md:w-1/2 flex items-center px-8 md:px-16 py-20 md:py-0 bg-mgx-bg-light"
           style={{ opacity: 0 }}
         >
           <div className="max-w-[480px]">
@@ -240,7 +270,7 @@ export default function SectionCampus() {
             </h2>
 
             {/* Description */}
-            <p className="text-gray-500 text-base leading-relaxed mb-12">
+            <p className="text-text-muted text-base leading-relaxed mb-12">
               MGX Campus is a first-of-its-kind innovation ecosystem rooted in
               Enugu, Nigeria — engineered to produce world-class research,
               technology, and entrepreneurship that solve real African problems
@@ -256,7 +286,7 @@ export default function SectionCampus() {
                     <span className="stat-value">0</span>
                     <span className="text-accent">{s.suffix}</span>
                   </p>
-                  <p className="text-gray-400 text-[11px] font-medium tracking-[0.1em] uppercase">
+                  <p className="text-text-light text-[11px] font-medium tracking-[0.1em] uppercase">
                     {s.label}
                   </p>
                 </div>
@@ -268,17 +298,17 @@ export default function SectionCampus() {
               <a
                 href="#about"
                 className="inline-flex items-center gap-2 px-6 py-3.5
-                  bg-mgx-black text-white text-[11px] font-bold tracking-[0.1em]
-                  uppercase rounded-sm hover:bg-gray-900 transition-colors duration-200"
+                  bg-accent text-white text-[11px] font-bold tracking-[0.1em]
+                  uppercase rounded-sm hover:bg-accent-dark shadow-md hover:shadow-lg transition-all duration-200 active:scale-[0.98]"
               >
                 Explore Campus
               </a>
               <a
                 href="#apply"
                 className="inline-flex items-center gap-2 px-6 py-3.5
-                  border border-gray-300 text-mgx-black text-[11px] font-bold
-                  tracking-[0.1em] uppercase rounded-sm hover:border-mgx-black
-                  transition-colors duration-200"
+                  border border-accent/40 text-accent text-[11px] font-bold
+                  tracking-[0.1em] uppercase rounded-sm hover:border-accent hover:bg-accent/5
+                  transition-all duration-200 active:scale-[0.98]"
               >
                 Apply Now
               </a>

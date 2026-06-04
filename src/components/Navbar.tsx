@@ -66,7 +66,7 @@ export default function Navbar() {
           {/* Apply CTA — desktop */}
           <a
             href="#apply"
-            className="hidden md:inline-flex items-center px-5 py-2.5 rounded-sm bg-mgx-black text-mgx-white text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-gray-900 transition-colors duration-200"
+            className="hidden md:inline-flex items-center px-5 py-2.5 rounded-sm bg-accent text-white text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-accent-dark transition-colors duration-200 shadow-sm active:scale-[0.98]"
           >
             Apply Now
           </a>
@@ -108,7 +108,7 @@ export default function Navbar() {
           ))}
           <a
             href="#apply"
-            className="mt-1 self-start px-5 py-2.5 rounded-sm bg-mgx-black text-mgx-white text-[11px] font-bold tracking-[0.1em] uppercase"
+            className="mt-1 self-start px-5 py-2.5 rounded-sm bg-accent text-white text-[11px] font-bold tracking-[0.1em] uppercase hover:bg-accent-dark transition-colors duration-200 active:scale-[0.98]"
             onClick={() => setMenuOpen(false)}
           >
             Apply Now

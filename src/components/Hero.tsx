@@ -70,7 +70,7 @@ export default function Hero() {
     rim.position.set(0, 2, -8)
     scene.add(rim)
 
-    const under = new THREE.PointLight(0xF5A623, 1.5, 10, 2)
+    const under = new THREE.PointLight(0x7FA3BF, 1.8, 10, 2)
     under.position.set(0, -2.5, 2)
     scene.add(under)
 

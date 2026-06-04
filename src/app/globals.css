@@ -1,33 +1,37 @@
 @import "tailwindcss";
 
-/* ── MGX Design Tokens ── */
 @theme {
-  /* Core palette — white theme */
+  /* Core palette — slate-blue theme */
   --color-mgx-white:    #FFFFFF;
-  --color-mgx-black:    #0A0A0A;
-  --color-gray-50:      #FAFAFA;
-  --color-gray-100:     #F5F5F5;
-  --color-gray-200:     #E5E5E5;
-  --color-gray-300:     #D4D4D4;
-  --color-gray-500:     #737373;
-  --color-gray-700:     #404040;
-  --color-gray-900:     #1A1A1A;
+  --color-mgx-black:    #1A2B3C;
+  --color-mgx-bg-light: #F4F7FA;
+  --color-mgx-blue-light:  #C2D3DE;
+  --color-mgx-blue-medium: #9BB5CB;
+  --color-mgx-blue-deep:   #7FA3BF;
 
-  /* From brief — kept for 3D scene use */
-  --color-dark-900:     #1A1A1A;
-  --color-dark-850:     #222222;
-  --color-dark-800:     #2F2F2F;
-  --color-dark-750:     #323232;
-  --color-dark-600:     #5A5A5A;
+  --color-gray-50:      #F8FAFC;
+  --color-gray-100:     #F1F5F9;
+  --color-gray-200:     #E2E8F0;
+  --color-gray-300:     #CBD5E1;
+  --color-gray-500:     #64748B;
+  --color-gray-700:     #475569;
+  --color-gray-900:     #0F172A;
 
-  /* Accent */
-  --color-accent:       #F5A623;
-  --color-accent-dark:  #C47D0E;
+  /* From brief — adjusted for slate-blue scene use */
+  --color-dark-900:     #121D28;
+  --color-dark-850:     #1E2E3D;
+  --color-dark-800:     #2E3E4E;
+  --color-dark-750:     #344658;
+  --color-dark-600:     #55687C;
+
+  /* Accent - premium steel blue instead of orange */
+  --color-accent:       #4A6C8C;
+  --color-accent-dark:  #324E68;
 
   /* Text */
-  --color-text-primary: #0A0A0A;
-  --color-text-muted:   #737373;
-  --color-text-light:   #A3A3A3;
+  --color-text-primary: #1A2B3C;
+  --color-text-muted:   #55687C;
+  --color-text-light:   #8A9EB2;
 
   /* Typography */
   --font-sans: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
@@ -53,7 +57,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-mgx-white);
+  background: var(--color-mgx-bg-light);
   color: var(--color-text-primary);
   overflow-x: hidden;
 }
