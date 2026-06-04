@@ -13,7 +13,7 @@ const FOCUS_AREAS = [
     short: 'AI',
     desc: 'Building intelligent systems that learn, adapt, and solve complex African challenges.',
     asset: 'circuit.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'robotics',
@@ -21,7 +21,7 @@ const FOCUS_AREAS = [
     short: 'ROB',
     desc: 'Designing autonomous machines that extend human capability across agriculture, industry, and healthcare.',
     asset: 'robot-arm.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'automation',
@@ -29,7 +29,7 @@ const FOCUS_AREAS = [
     short: 'AUT',
     desc: 'Streamlining systems and processes through intelligent automation at every scale.',
     asset: 'drone.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'cyber',
@@ -37,7 +37,7 @@ const FOCUS_AREAS = [
     short: 'CYB',
     desc: 'Protecting Africa\'s digital infrastructure with world-class security research and innovation.',
     asset: 'server.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'smart',
@@ -45,7 +45,7 @@ const FOCUS_AREAS = [
     short: 'SYS',
     desc: 'Engineering interconnected systems — cities, grids, and networks — that think and respond.',
     asset: 'satellite.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'digital',
@@ -53,7 +53,7 @@ const FOCUS_AREAS = [
     short: 'DIG',
     desc: 'Driving the shift to digital-first economies, institutions, and communities across Africa.',
     asset: 'circuit.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'research',
@@ -61,7 +61,7 @@ const FOCUS_AREAS = [
     short: 'RES',
     desc: 'Producing rigorous, applied research that generates solutions rooted in African reality.',
     asset: 'building.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'tech',
@@ -69,7 +69,7 @@ const FOCUS_AREAS = [
     short: 'TEC',
     desc: 'Developing and deploying emerging technologies that leapfrog outdated paradigms.',
     asset: 'robot.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
   {
     id: 'ventures',
@@ -77,7 +77,7 @@ const FOCUS_AREAS = [
     short: 'ENT',
     desc: 'Nurturing founders, funding ideas, and building the next generation of African ventures.',
     asset: 'building.glb',
-    accent: '#F5A623',
+    accent: '#7FA3BF',
   },
 ]
 

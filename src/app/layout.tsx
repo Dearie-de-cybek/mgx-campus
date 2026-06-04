@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${font.variable} h-full antialiased`}>
-      <body className="min-h-full bg-mgx-black text-text-primary overflow-x-hidden">
+      <body className="min-h-full bg-mgx-white text-mgx-black overflow-x-hidden">
         {children}
       </body>
     </html>
